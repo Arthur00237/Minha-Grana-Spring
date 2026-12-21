@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel – Minha Grana</title>
+  <meta name="description" content="Resumo das suas receitas e despesas.">
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <aside class="lateral">
+      <div class="lateral__topo">
+        <a class="marca" href="index.html">Minha Grana</a>
+        <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+      <nav id="menu" aria-label="Principal">
+        <ul class="menu"><li><a href="index.html">Painel</a></li><li><a href="receitas.html">Receitas</a></li><li><a href="despesas.html">Despesas</a></li><li><a href="categorias.html">Categorias</a></li><li><a href="relatorios.html">Relatórios</a></li></ul>
+      </nav>
+    </aside>
+    <main id="conteudo" class="principal" tabindex="-1">
+      <h1>Painel</h1>
+      <section aria-labelledby="t-resumo">
+        <h2 id="t-resumo" class="sr-only">Resumo</h2>
+        <dl class="resumo" id="resumo">
+          <div class="resumo__item resumo__item--destaque"><dt>Saldo</dt><dd class="valor" id="r-saldo">R$ 0,00</dd><p class="resumo__nota" id="r-saldo-nota"></p></div>
+          <div class="resumo__item"><dt>Receitas</dt><dd class="valor" id="r-receitas">R$ 0,00</dd></div>
+          <div class="resumo__item"><dt>Despesas</dt><dd class="valor" id="r-despesas">R$ 0,00</dd></div>
+          <div class="resumo__item"><dt>Gasto da receita</dt><dd class="valor" id="r-gasto">0%</dd></div>
+        </dl>
+      </section>
+      <section class="regua-bloco" aria-labelledby="t-regua">
+        <h2 id="t-regua">Para onde foi a receita</h2>
+        <div id="regua"></div>
+      </section>
+      <section aria-labelledby="t-ultimos">
+        <div class="titulo-linha">
+          <h2 id="t-ultimos">Últimos lançamentos</h2>
+          <a href="relatorios.html">Ver relatório completo</a>
+        </div>
+        <div id="ultimos"></div>
+      </section>
+      <noscript><p class="aviso">Este sistema precisa do JavaScript ligado para funcionar.</p></noscript>
+    </main>
+  </div>
+  <div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+  <script src="js/formatacao.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/tabela.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

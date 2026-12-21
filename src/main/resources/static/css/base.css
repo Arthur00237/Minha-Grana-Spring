@@ -1,0 +1,154 @@
+/* base.css – variáveis de cor, tipografia e reset.
+   A base cinza/branca vem do projeto de UX/UI da etapa 2; o verde e as cores
+   das categorias (inspiradas nas cédulas de real) dão a identidade da versão web. */
+:root {
+  color-scheme: light dark;
+
+  --fundo: #ffffff;
+  --painel: #f2f2f2;
+  --texto: #1a1a1a;
+  --texto-2: #555555;
+  --borda: #cccccc;
+  --borda-forte: #8a8a8a;
+
+  --marca: #0e6b5c;
+  --marca-escura: #0a5246;
+  --sobre-marca: #ffffff;
+  --receita: #0e6b5c;
+  --despesa: #b3261e;
+  --erro-fundo: #fdecea;
+  --ok-fundo: #e4f3ef;
+  --foco: #0e6b5c;
+
+  /* Cores das categorias, uma para cada cédula: R$ 10, 20, 2, 5, 50, 100... */
+  --cat-1: #c4452d;
+  --cat-2: #d9a21b;
+  --cat-3: #5c7c99;
+  --cat-4: #7b4fa0;
+  --cat-5: #e07b2c;
+  --cat-6: #2a8c8c;
+  --cat-7: #7a8b3a;
+  --cat-8: #8b5e3c;
+  --cat-9: #44546a;
+
+  --raio: 6px;
+  --fonte-texto: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-titulo: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #151716;
+    --painel: #1e2120;
+    --texto: #ececec;
+    --texto-2: #b0b5b3;
+    --borda: #3a3f3d;
+    --borda-forte: #6f7774;
+
+    --marca: #4fc1a8;
+    --marca-escura: #6fd3bb;
+    --sobre-marca: #0b1613;
+    --receita: #4fc1a8;
+    --despesa: #ff8f86;
+    --erro-fundo: #3a1f1d;
+    --ok-fundo: #17302a;
+    --foco: #4fc1a8;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.2;
+  margin: 0;
+  color: var(--texto);
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--marca);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--marca-escura);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Valores em reais: algarismos de mesma largura para alinhar as colunas */
+.valor {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

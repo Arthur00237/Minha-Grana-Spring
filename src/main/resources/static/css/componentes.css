@@ -1,0 +1,426 @@
+/* componentes.css – botões, formulários, tabelas, avisos, janela de confirmação. */
+
+/* ---------- botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 2px solid var(--marca);
+  border-radius: var(--raio);
+  background: var(--marca);
+  color: var(--sobre-marca);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn:hover {
+  background: var(--marca-escura);
+  border-color: var(--marca-escura);
+  color: var(--sobre-marca);
+}
+
+.btn--sec {
+  background: transparent;
+  color: var(--texto);
+  border-color: var(--borda-forte);
+}
+
+.btn--sec:hover {
+  background: color-mix(in srgb, var(--texto) 7%, transparent);
+  border-color: var(--texto);
+  color: var(--texto);
+}
+
+.btn--perigo {
+  background: var(--despesa);
+  border-color: var(--despesa);
+  color: #fff;
+}
+
+.btn--perigo:hover {
+  background: color-mix(in srgb, var(--despesa) 85%, #000);
+  border-color: color-mix(in srgb, var(--despesa) 85%, #000);
+  color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn--perigo,
+  .btn--perigo:hover {
+    color: #1a0605;
+  }
+}
+
+.btn--sm {
+  min-height: 36px;
+  padding: 4px 14px;
+  font-size: 0.9rem;
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--texto-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.link:hover {
+  color: var(--texto);
+}
+
+/* ---------- painéis e formulários ---------- */
+.painel {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 24px;
+  background: var(--fundo);
+}
+
+.painel > h2 {
+  margin-bottom: 16px;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.formulario__erro {
+  grid-column: 1 / -1;
+  background: var(--erro-fundo);
+  border-left: 5px solid var(--despesa);
+  padding: 10px 14px;
+  border-radius: 0 var(--raio) var(--raio) 0;
+}
+
+.formulario__erro[hidden] {
+  display: none;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.campo--inteiro {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  font-weight: 700;
+}
+
+.campo__dica {
+  color: var(--texto-2);
+  font-size: 0.875rem;
+}
+
+.campo input,
+.campo select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--borda-forte);
+  border-radius: var(--raio);
+  background: var(--fundo);
+  width: 100%;
+}
+
+.campo input:hover,
+.campo select:hover {
+  border-color: var(--texto);
+}
+
+.campo [aria-invalid="true"] {
+  border-color: var(--despesa);
+  background: var(--erro-fundo);
+}
+
+.campo__erro {
+  color: var(--despesa);
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-height: 0;
+}
+
+.campo__erro:empty {
+  display: none;
+}
+
+.campo__erro::before {
+  content: "Erro: ";
+}
+
+.acoes {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.acoes .link-extra {
+  margin-right: auto;
+}
+
+/* ---------- tabelas ---------- */
+.tabela-envoltorio {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.tabela th,
+.tabela td {
+  padding: 12px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+  vertical-align: middle;
+}
+
+.tabela thead th {
+  border-bottom: 2px solid var(--borda-forte);
+  padding-top: 6px;
+  padding-bottom: 6px;
+  font-weight: 700;
+  color: var(--texto-2);
+  white-space: nowrap;
+}
+
+.tabela th button {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.tabela th button:hover {
+  color: var(--texto);
+}
+
+.tabela th button::after {
+  content: "↕";
+  opacity: 0.45;
+  font-size: 0.85em;
+}
+
+.tabela th[aria-sort="ascending"] button::after {
+  content: "↑";
+  opacity: 1;
+}
+
+.tabela th[aria-sort="descending"] button::after {
+  content: "↓";
+  opacity: 1;
+}
+
+.tabela .num {
+  text-align: right;
+}
+
+.tabela tbody tr:hover {
+  background: color-mix(in srgb, var(--texto) 4%, transparent);
+}
+
+.tabela-status {
+  color: var(--texto-2);
+  font-size: 0.875rem;
+  margin-top: 10px;
+}
+
+.busca input {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 2px solid var(--borda-forte);
+  border-radius: var(--raio);
+  background: var(--fundo);
+  min-width: 240px;
+}
+
+/* Tipo de lançamento: sempre texto + sinal, nunca só cor */
+.tipo {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tipo--receita,
+.valor--receita {
+  color: var(--receita);
+}
+
+.tipo--despesa,
+.valor--despesa {
+  color: var(--despesa);
+}
+
+.valor--receita::before {
+  content: "+ ";
+}
+
+.valor--despesa::before {
+  content: "− ";
+}
+
+.cor {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cor, var(--borda-forte));
+  vertical-align: -2px;
+  margin-right: 8px;
+}
+
+/* ---------- estado vazio ---------- */
+.vazio {
+  border: 2px dashed var(--borda);
+  border-radius: var(--raio);
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--texto-2);
+}
+
+.vazio p + p,
+.vazio p + a {
+  margin-top: 8px;
+  display: inline-block;
+}
+
+/* ---------- avisos (toast) ---------- */
+.aviso {
+  background: var(--texto);
+  color: var(--fundo);
+  padding: 12px 16px;
+  border-radius: var(--raio);
+  border-left: 6px solid var(--marca);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+  animation: aviso-entra 0.2s ease-out;
+}
+
+.aviso--erro {
+  border-left-color: var(--despesa);
+}
+
+@keyframes aviso-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- janela de confirmação ---------- */
+dialog.confirmacao {
+  border: 2px solid var(--borda-forte);
+  border-radius: var(--raio);
+  padding: 24px;
+  max-width: min(440px, calc(100vw - 32px));
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+dialog.confirmacao::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+dialog.confirmacao h2 {
+  margin-bottom: 10px;
+}
+
+dialog.confirmacao .acoes {
+  margin-top: 22px;
+}
+
+/* ---------- tabelas viram cartões no celular ---------- */
+@media (max-width: 640px) {
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .acoes .link-extra {
+    margin-right: 0;
+    align-self: center;
+  }
+
+  .busca,
+  .busca input {
+    width: 100%;
+  }
+
+  .tabela thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .tabela,
+  .tabela tbody,
+  .tabela tr,
+  .tabela td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabela tr {
+    border-bottom: 1px solid var(--borda);
+    padding: 10px 0;
+  }
+
+  .tabela td {
+    border: 0;
+    padding: 3px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: right;
+  }
+
+  .tabela td::before {
+    content: attr(data-label);
+    color: var(--texto-2);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .tabela .num {
+    text-align: right;
+  }
+}

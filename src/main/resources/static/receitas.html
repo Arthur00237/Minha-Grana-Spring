@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receitas – Minha Grana</title>
+  <meta name="description" content="Cadastre e consulte suas receitas.">
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <aside class="lateral">
+      <div class="lateral__topo">
+        <a class="marca" href="index.html">Minha Grana</a>
+        <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+      <nav id="menu" aria-label="Principal">
+        <ul class="menu"><li><a href="index.html">Painel</a></li><li><a href="receitas.html">Receitas</a></li><li><a href="despesas.html">Despesas</a></li><li><a href="categorias.html">Categorias</a></li><li><a href="relatorios.html">Relatórios</a></li></ul>
+      </nav>
+    </aside>
+    <main id="conteudo" class="principal" tabindex="-1">
+      <h1>Receitas</h1>
+      <section class="painel" aria-labelledby="t-nova">
+        <h2 id="t-nova">Nova receita</h2>
+        <form id="form-receita" class="formulario" novalidate>
+          <p class="formulario__erro" role="alert" hidden></p>
+          <div class="campo">
+            <label for="descricao">Descrição</label>
+            <input id="descricao" name="descricao" type="text" maxlength="100" autocomplete="off" aria-describedby="descricao-erro">
+            <p class="campo__erro" id="descricao-erro"></p>
+          </div>
+          <div class="campo">
+            <label for="valor">Valor (R$)</label>
+            <input id="valor" name="valor" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="valor-erro">
+            <p class="campo__erro" id="valor-erro"></p>
+          </div>
+          <div class="campo">
+            <label for="data">Data</label>
+            <input id="data" name="data" type="text" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off" aria-describedby="data-erro">
+            <p class="campo__erro" id="data-erro"></p>
+          </div>
+          <div class="campo">
+            <label for="origem">Origem</label><p class="campo__dica">Quem pagou ou de onde veio o dinheiro.</p>
+            <input id="origem" name="origem" type="text" maxlength="50" autocomplete="off" aria-describedby="origem-erro">
+            <p class="campo__erro" id="origem-erro"></p>
+          </div>
+          <div class="acoes campo--inteiro">
+            <button class="btn" type="submit">Salvar</button>
+            <button class="btn btn--sec" type="reset">Limpar</button>
+          </div>
+        </form>
+      </section>
+      <section aria-labelledby="t-lista">
+        <div class="titulo-linha">
+          <h2 id="t-lista">Receitas cadastradas</h2>
+          <div class="busca"><label class="sr-only" for="busca">Buscar receitas</label><input id="busca" type="search" placeholder="Buscar receita"></div>
+        </div>
+        <div id="lista"></div>
+      </section>
+      <noscript><p class="aviso">Este sistema precisa do JavaScript ligado para funcionar.</p></noscript>
+    </main>
+  </div>
+  <div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+  <script src="js/formatacao.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/tabela.js"></script>
+  <script src="js/receitas.js"></script>
+</body>
+</html>

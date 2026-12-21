@@ -1,0 +1,245 @@
+/* paginas.css – estilos específicos: resumo, faixa de gastos, categorias, relatórios. */
+
+/* ---------- resumo (Dashboard e Relatórios) ---------- */
+.resumo {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  margin: 0;
+  border-top: 2px solid var(--texto);
+  border-bottom: 1px solid var(--borda);
+}
+
+.resumo__item {
+  padding: 18px 20px;
+  border-left: 1px solid var(--borda);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.resumo__item:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.resumo dt {
+  color: var(--texto-2);
+}
+
+.resumo dd {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.resumo__item--destaque dd {
+  font-size: 2.9rem;
+  letter-spacing: -0.02em;
+}
+
+.resumo dd.negativo {
+  color: var(--despesa);
+}
+
+.resumo__nota {
+  font-family: var(--fonte-texto);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--texto-2);
+}
+
+/* ---------- faixa "para onde foi a receita" ---------- */
+.regua-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.regua {
+  display: flex;
+  height: 40px;
+  border: 2px solid var(--texto);
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: var(--fundo);
+}
+
+.regua__trecho {
+  flex: none;
+  width: 0;
+  background: var(--cor);
+  border-right: 2px solid var(--fundo);
+  transition: width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.regua__trecho:last-of-type {
+  border-right: 0;
+}
+
+.regua__sobra {
+  flex: 1 1 0;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--fundo) 0 6px,
+    color-mix(in srgb, var(--marca) 28%, var(--fundo)) 6px 9px
+  );
+}
+
+.regua__legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.regua__legenda li {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.regua__legenda .cor--sobra {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--fundo) 0 2px,
+    color-mix(in srgb, var(--marca) 50%, var(--fundo)) 2px 4px
+  );
+  border: 1px solid var(--marca);
+}
+
+.regua__legenda .pct {
+  color: var(--texto-2);
+  margin-left: 6px;
+}
+
+.regua__aviso {
+  background: var(--erro-fundo);
+  border-left: 5px solid var(--despesa);
+  padding: 10px 14px;
+  border-radius: 0 var(--raio) var(--raio) 0;
+}
+
+/* ---------- categorias ---------- */
+.formulario--linha {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.formulario--linha .acoes {
+  grid-column: auto;
+}
+
+.categoria-nome {
+  font-weight: 700;
+}
+
+/* ---------- relatórios ---------- */
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 18px 20px;
+  align-items: start;
+}
+
+.filtros .acoes {
+  grid-column: auto;
+  padding-top: 30px;
+}
+
+.relatorio-duas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.barras li + li {
+  margin-top: 14px;
+}
+
+.barras__linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.barras__trilho {
+  height: 14px;
+  background: var(--painel);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.barras__preenchimento {
+  height: 100%;
+  background: var(--cor);
+  border-radius: 3px;
+}
+
+@media (max-width: 1400px) {
+  .relatorio-duas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .resumo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .resumo__item {
+    padding: 14px 16px;
+    border-top: 1px solid var(--borda);
+  }
+
+  .resumo__item:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .resumo__item--destaque {
+    grid-column: 1 / -1;
+    border-top: 0;
+  }
+
+  .resumo__item--destaque dd {
+    font-size: 2.4rem;
+  }
+
+  .filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filtros .campo:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .filtros .acoes {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .formulario--linha {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .painel {
+    padding: 18px 16px;
+  }
+
+  .regua {
+    height: 34px;
+  }
+}
+
+h2 + .resumo {
+  margin-top: 14px;
+}
