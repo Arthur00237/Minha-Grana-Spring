@@ -7,8 +7,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 import minhagrana.modelo.Despesa;
 import minhagrana.modelo.Lancamento;
+import minhagrana.modelo.TipoLancamento;
 import minhagrana.repositorio.DespesaRepositorio;
 import minhagrana.repositorio.ReceitaRepositorio;
 
@@ -52,6 +54,37 @@ public class RelatorioServico {
     /** Total gasto em cada categoria, da maior para a menor (relatório). */
     public Map<String, BigDecimal> totalDespesasPorCategoria() {
         return agruparPorCategoria(despesas.listarTodas());
+    }
+
+    // ---------- versões com filtro (usadas pela API web) ----------
+
+    /** Lançamentos que passam pelo filtro, do mais recente para o mais antigo. */
+    public List<Lancamento> listarLancamentos(FiltroPeriodo filtro) {
+        return listarLancamentos().stream().filter(filtro::aceita).collect(Collectors.toList());
+    }
+
+    /** Totais e saldo apenas dos lançamentos que passam pelo filtro. */
+    public ResumoFinanceiro resumo(FiltroPeriodo filtro) {
+        List<Lancamento> lista = listarLancamentos(filtro);
+        return new ResumoFinanceiro(
+                somarValores(lista.stream().filter(l -> l.getTipo() == TipoLancamento.RECEITA).toList()),
+                somarValores(lista.stream().filter(l -> l.getTipo() == TipoLancamento.DESPESA).toList()));
+    }
+
+    /** Despesas agrupadas por categoria, da maior para a menor (empate: nome). */
+    public List<TotalCategoria> totaisPorCategoria(FiltroPeriodo filtro) {
+        Map<Integer, TotalCategoria> mapa = new LinkedHashMap<>();
+        for (Lancamento l : listarLancamentos(filtro)) {
+            if (l instanceof Despesa d) {
+                mapa.merge(d.getCategoria().getId(),
+                        new TotalCategoria(d.getCategoria(), 1, d.getValor()),
+                        (a, b) -> new TotalCategoria(a.categoria(), a.quantidade() + 1, a.total().add(b.total())));
+            }
+        }
+        return mapa.values().stream()
+                .sorted(Comparator.comparing(TotalCategoria::total).reversed()
+                        .thenComparing(t -> t.categoria().getNome()))
+                .collect(Collectors.toList());
     }
 
     /**

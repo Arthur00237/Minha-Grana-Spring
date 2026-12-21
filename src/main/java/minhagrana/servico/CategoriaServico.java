@@ -1,6 +1,8 @@
 package minhagrana.servico;
 
+import java.math.BigDecimal;
 import java.util.List;
+import minhagrana.modelo.Despesa;
 import minhagrana.excecao.ValidacaoException;
 import minhagrana.modelo.Categoria;
 import minhagrana.repositorio.CategoriaRepositorio;
@@ -19,6 +21,16 @@ public class CategoriaServico {
 
     public List<Categoria> listar() {
         return categorias.listarTodas();
+    }
+
+    /** Cada categoria com a quantidade de despesas e o total gasto (inclui as sem despesas). */
+    public List<TotalCategoria> listarComTotais() {
+        List<Despesa> todas = despesas.listarTodas();
+        return categorias.listarTodas().stream().map(c -> {
+            List<Despesa> suas = todas.stream().filter(d -> d.getCategoria().getId() == c.getId()).toList();
+            BigDecimal total = suas.stream().map(Despesa::getValor).reduce(BigDecimal.ZERO, BigDecimal::add);
+            return new TotalCategoria(c, suas.size(), total);
+        }).toList();
     }
 
     /** Cadastra uma categoria nova, recusando nomes repetidos (sem diferenciar maiúsculas). */
