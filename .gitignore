@@ -1,0 +1,8 @@
+target/
+config/
+banco.properties
+*.log
+nbproject/private/
+.idea/
+*.iml
+.vscode/
