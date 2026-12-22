@@ -1,4 +1,4 @@
--- Banco usado apenas pelos testes de integração (RepositorioJdbcIT). Os testes apagam os dados dele.
+-- Banco usado apenas pelos testes de integração (RepositorioJdbcIntegracaoTest). Os testes apagam os dados dele.
 
 SET NAMES utf8mb4;
 

@@ -2,6 +2,8 @@
 -- Execute no MySQL Workbench ou:  mysql -u root -p < banco/schema.sql
 -- Para criar também o banco usado pelos testes de integração, execute banco/schema-teste.sql.
 
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS minhagrana
     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE minhagrana;
