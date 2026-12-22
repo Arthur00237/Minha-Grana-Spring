@@ -20,6 +20,8 @@
 
     <properties>
         <java.version>21</java.version>
+        <!-- Classe principal: o NetBeans lê esta propriedade para o botão Run -->
+        <start-class>minhagrana.web.MinhaGranaApplication</start-class>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
