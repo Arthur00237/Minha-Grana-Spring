@@ -31,13 +31,18 @@ final class Parametros {
         if (texto == null || texto.isBlank()) {
             return null;
         }
-        return dataObrigatoria(texto, "A data " + qual + " é inválida. Use o formato aaaa-mm-dd.");
+        return converter(texto, "A data " + qual + " é inválida. Use o formato aaaa-mm-dd.");
     }
 
-    static LocalDate dataObrigatoria(String texto, String mensagem) {
+    /** Data de um cadastro: ausente e inválida têm mensagens diferentes. */
+    static LocalDate dataObrigatoria(String texto) {
         if (texto == null || texto.isBlank()) {
-            throw new ValidacaoException(mensagem);
+            throw new ValidacaoException("A data é obrigatória (aaaa-mm-dd).");
         }
+        return converter(texto, "A data é inválida. Use o formato aaaa-mm-dd.");
+    }
+
+    private static LocalDate converter(String texto, String mensagem) {
         try {
             return LocalDate.parse(texto.trim());
         } catch (DateTimeParseException e) {

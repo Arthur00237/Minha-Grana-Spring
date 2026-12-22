@@ -35,7 +35,7 @@ public class ReceitaController {
         return LancamentoDto.de(servico.cadastrar(
                 corpo.descricao(),
                 Dinheiro.deCentavos(corpo.valorCent()),
-                Parametros.dataObrigatoria(corpo.dataISO(), "A data é obrigatória (aaaa-mm-dd)."),
+                Parametros.dataObrigatoria(corpo.dataISO()),
                 corpo.origem()));
     }
 }

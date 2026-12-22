@@ -248,6 +248,28 @@ public class WebApiTest {
         assertEquals(0, r.quantidade());
     }
 
+    // ----- regressões de bugs encontrados na etapa 9 -----
+
+    @Test
+    public void bug02LimitesDeTamanhoViramErro400NaoErro500() {
+        esperaErro(() -> receitas.cadastrar(new NovaReceitaDto("x".repeat(101), 100L, "2026-12-01", "O")), "no máximo 100");
+        esperaErro(() -> receitas.cadastrar(new NovaReceitaDto("A", 100L, "2026-12-01", "x".repeat(60))), "no máximo 50");
+        esperaErro(() -> categorias.cadastrar(new NovaCategoriaDto("x".repeat(60))), "no máximo 50");
+        esperaErro(() -> receitas.cadastrar(new NovaReceitaDto("A", 99999999999999L, "2026-12-01", "O")), "no máximo");
+        assertTrue(receitas.listar().isEmpty());
+    }
+
+    @Test
+    public void bug03DataInvalidaENaoObrigatoria() {
+        esperaErro(() -> receitas.cadastrar(new NovaReceitaDto("A", 100L, "2026-02-30", "O")), "inválida");
+        esperaErro(() -> receitas.cadastrar(new NovaReceitaDto("A", 100L, "", "O")), "obrigatória");
+    }
+
+    @Test
+    public void bug05DataAnteriorA1900ERecusada() {
+        esperaErro(() -> receitas.cadastrar(new NovaReceitaDto("A", 100L, "0001-01-01", "O")), "1900");
+    }
+
     // ----- tratamento de erros -----
 
     @Test
