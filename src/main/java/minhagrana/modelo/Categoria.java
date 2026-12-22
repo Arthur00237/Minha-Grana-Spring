@@ -8,6 +8,8 @@ import minhagrana.excecao.ValidacaoException;
  */
 public class Categoria {
 
+    public static final int NOME_MAXIMO = 50;
+
     private int id;
     private String nome;
 
@@ -35,6 +37,9 @@ public class Categoria {
     public final void setNome(String nome) {
         if (nome == null || nome.trim().isEmpty()) {
             throw new ValidacaoException("O nome da categoria é obrigatório.");
+        }
+        if (nome.trim().length() > NOME_MAXIMO) {
+            throw new ValidacaoException("O nome da categoria deve ter no máximo " + NOME_MAXIMO + " caracteres.");
         }
         this.nome = nome.trim();
     }

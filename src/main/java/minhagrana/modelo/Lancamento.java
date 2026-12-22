@@ -17,6 +17,11 @@ import minhagrana.excecao.ValidacaoException;
  */
 public abstract class Lancamento {
 
+    /** Limites das colunas do banco (DECIMAL(12,2), VARCHAR(100)). */
+    public static final BigDecimal VALOR_MAXIMO = new BigDecimal("9999999999.99");
+    public static final int DESCRICAO_MAXIMA = 100;
+    public static final int ANO_MINIMO = 1900;
+
     private int id;
     private BigDecimal valor;
     private LocalDate data;
@@ -53,6 +58,9 @@ public abstract class Lancamento {
         if (valor == null || valor.signum() <= 0) {
             throw new ValidacaoException("O valor deve ser maior que zero.");
         }
+        if (valor.compareTo(VALOR_MAXIMO) > 0) {
+            throw new ValidacaoException("O valor deve ser de no máximo R$ 9.999.999.999,99.");
+        }
         this.valor = valor;
     }
 
@@ -64,6 +72,9 @@ public abstract class Lancamento {
         if (data == null) {
             throw new ValidacaoException("A data é obrigatória.");
         }
+        if (data.getYear() < ANO_MINIMO) {
+            throw new ValidacaoException("A data deve ser a partir do ano " + ANO_MINIMO + ".");
+        }
         this.data = data;
     }
 
@@ -74,6 +85,9 @@ public abstract class Lancamento {
     public final void setDescricao(String descricao) {
         if (descricao == null || descricao.trim().isEmpty()) {
             throw new ValidacaoException("A descrição é obrigatória.");
+        }
+        if (descricao.trim().length() > DESCRICAO_MAXIMA) {
+            throw new ValidacaoException("A descrição deve ter no máximo " + DESCRICAO_MAXIMA + " caracteres.");
         }
         this.descricao = descricao.trim();
     }
